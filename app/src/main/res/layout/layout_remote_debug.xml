@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <include
+        layout="@layout/layout_appbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <ScrollView
+        android:id="@+id/remote_debug_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/remote_debug_intro"
+                android:textAppearance="?android:attr/textAppearanceSmall" />
+
+            <!-- Always-on ADB (root) section -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/remote_debug_persistent_title"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="@string/remote_debug_persistent_desc"
+                android:textAppearance="?android:attr/textAppearanceSmall" />
+
+            <TextView
+                android:id="@+id/persistent_status"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:textAppearance="?android:attr/textAppearanceSmall"
+                tools:text="Активна на 0.0.0.0:5555" />
+
+            <EditText
+                android:id="@+id/persistent_port_input"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:hint="@string/remote_debug_port_hint"
+                android:inputType="number"
+                android:maxLength="5"
+                android:text="5555" />
+
+            <Button
+                android:id="@+id/persistent_toggle_btn"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/remote_debug_persistent_enable" />
+
+            <TextView
+                android:id="@+id/persistent_command"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:fontFamily="monospace"
+                android:textIsSelectable="true"
+                android:visibility="gone"
+                tools:text="adb connect [201:aaaa::abcd]:5555"
+                tools:visibility="visible" />
+
+            <Button
+                android:id="@+id/persistent_send_btn"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/remote_debug_send_chat"
+                android:visibility="gone"
+                tools:visibility="visible" />
+
+            <!-- Connect port section -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/remote_debug_connect_title"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/connect_status"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:textAppearance="?android:attr/textAppearanceSmall"
+                tools:text="Wireless debugging: ON, port 37311" />
+
+            <EditText
+                android:id="@+id/connect_port_input"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:hint="@string/remote_debug_port_hint"
+                android:inputType="number"
+                android:maxLength="5" />
+
+            <Button
+                android:id="@+id/connect_forward_btn"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/remote_debug_connect_forward" />
+
+            <TextView
+                android:id="@+id/connect_command"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:fontFamily="monospace"
+                android:textIsSelectable="true"
+                android:visibility="gone"
+                tools:text="adb connect [201:aaaa::abcd]:37311"
+                tools:visibility="visible" />
+
+            <Button
+                android:id="@+id/connect_send_btn"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/remote_debug_send_chat"
+                android:visibility="gone"
+                tools:visibility="visible" />
+
+            <!-- Pair note: TLS pair through gVisor stack is not reliable
+                 across adb client versions, so we keep this informational
+                 instead of building UI for it. -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="@string/remote_debug_pair_title"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/remote_debug_pair_manual_note"
+                android:textAppearance="?android:attr/textAppearanceSmall" />
+
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

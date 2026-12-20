@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="logcat">디버그 정보 내보내기</string>
+    <string name="version_x">버전(%s)</string>
+    <string name="app_version">버전</string>
+    <string name="oss_licenses">오픈 소스 라이선스</string>
+    <string name="telegram">텔레그램 업데이트 채널</string>
+    <string name="github">소스 코드</string>
+    <string name="project">프로젝트</string>
+    <string name="app_desc">코틀린에 기록 된 안드로이드에 대한 보편적 인 프록시 도구 체인.</string>
+    <string name="quick_toggle">비녀장</string>
+    <string name="quick_enable">활성화</string>
+    <string name="quick_disable">비활성화</string>
+    <string name="group_default">그룹 해제</string>
+    <string name="document">문서</string>
+    <string name="theme">테마</string>
+    <string name="menu_about">대하여</string>
+    <string name="menu_group">그룹</string>
+    <string name="menu_configuration">구성</string>
+    <string name="yggdrasil_my_address">내 주소</string>
+    <string name="yggdrasil_my_address_unavailable">Yggdrasil 주소를 보려면 VPN에 연결하세요</string>
+    <string name="yggdrasil_peers_empty">활성 Yggdrasil 연결 없음</string>
+    <string name="yggdrasil_peer_outbound">아웃바운드</string>
+    <string name="yggdrasil_peer_inbound">인바운드</string>
+    <string name="yggdrasil_peers_refresh">새로고침</string>
+    <string name="trace_route">경로 추적 (MTR)</string>
+    <string name="trace_route_summary">호스트까지의 네트워크 경로를 왕복 시간 통계와 함께 추적합니다.</string>
+    <string name="trace_host_hint">호스트명 또는 IP 주소</string>
+    <string name="trace_stop">중지</string>
+    <string name="menu_help">도움말</string>
+    <string name="menu_donate">기부</string>
+    <string name="check_update_release">업데이트 확인</string>
+    <string name="check_update_release_sub">GitLab에서 새 버전 확인</string>
+    <string name="yggdrasil_route_graph">경로 그래프</string>
+    <string name="yggdrasil_traffic_chart">트래픽</string>
+</resources>

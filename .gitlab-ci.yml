@@ -1,0 +1,107 @@
+# GitLab CI/CD для SimbaBox
+#
+# Требования к runner (shell executor):
+#   - Android SDK (build-tools 35.0.1, platform 35)
+#   - JDK 21
+#   - curl, jq
+#
+# CI/CD Variables (Settings > CI/CD > Variables, masked + protected):
+#   KEYSTORE_BASE64 — base64 -w0 release.keystore
+#   KEYSTORE_PASS   — пароль от keystore
+#   ALIAS_NAME      — имя ключа (simbabox)
+#   ALIAS_PASS      — пароль ключа
+
+stages:
+  - build
+  - release
+
+variables:
+  GRADLE_OPTS: "-Dorg.gradle.daemon=false"
+  GRADLE_USER_HOME: "$CI_PROJECT_DIR/.gradle"
+
+# ── Сборка APK ──────────────────────────────────────────────
+
+build:
+  stage: build
+  tags:
+    - android
+  before_script:
+    - echo "$KEYSTORE_BASE64" | base64 -d > release.keystore
+  script:
+    - ./gradlew assembleOssRelease
+  after_script:
+    - rm -f release.keystore
+  artifacts:
+    paths:
+      - app/build/outputs/apk/oss/release/*.apk
+    expire_in: 30 days
+  cache:
+    key: gradle-${CI_COMMIT_REF_SLUG}
+    paths:
+      - .gradle/caches/
+      - .gradle/wrapper/
+
+# ── Публикация в GitLab Releases (только по тегу) ───────────
+
+release:
+  stage: release
+  tags:
+    - android
+  needs:
+    - job: build
+      artifacts: true
+  rules:
+    - if: $CI_COMMIT_TAG
+  before_script:
+    - echo "$KEYSTORE_BASE64" | base64 -d > release.keystore
+  script:
+    # Шаги идемпотентны: повторный прогон по тегу (или релиз, созданный вручную
+    # через API) не должен ронять job. Аплоад перезаписывает, релиз создаётся
+    # только если его нет, ссылки добавляются только недостающие.
+    # 1) Загрузить APK в Generic Package Registry (PUT перезаписывает)
+    - |
+      for apk in app/build/outputs/apk/oss/release/*.apk; do
+        filename=$(basename "$apk")
+        echo "Uploading $filename..."
+        curl --fail --header "JOB-TOKEN: $CI_JOB_TOKEN" \
+          --upload-file "$apk" \
+          "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/simbabox/${CI_COMMIT_TAG}/${filename}"
+      done
+    # 2) Создать релиз ТОЛЬКО если его ещё нет (иначе оставить как есть)
+    - |
+      code=$(curl -s -o /dev/null -w '%{http_code}' --header "JOB-TOKEN: $CI_JOB_TOKEN" \
+        "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/releases/${CI_COMMIT_TAG}")
+      if [ "$code" = "404" ]; then
+        echo "Creating release ${CI_COMMIT_TAG}..."
+        curl --fail --header "JOB-TOKEN: $CI_JOB_TOKEN" \
+          --header "Content-Type: application/json" \
+          --data "{
+            \"name\": \"SimbaBox ${CI_COMMIT_TAG}\",
+            \"tag_name\": \"${CI_COMMIT_TAG}\",
+            \"description\": \"Release ${CI_COMMIT_TAG}\"
+          }" \
+          "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/releases"
+      else
+        echo "Release ${CI_COMMIT_TAG} already exists (HTTP ${code}) — keeping it."
+      fi
+    # 3) Добавить ссылки на APK, пропуская уже присутствующие
+    - |
+      existing=$(curl -s --header "JOB-TOKEN: $CI_JOB_TOKEN" \
+        "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/releases/${CI_COMMIT_TAG}/assets/links" \
+        | jq -r '.[].name')
+      for apk in app/build/outputs/apk/oss/release/*.apk; do
+        filename=$(basename "$apk")
+        if echo "$existing" | grep -qxF "$filename"; then
+          echo "Link ${filename} already present — skip."
+          continue
+        fi
+        url="${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/simbabox/${CI_COMMIT_TAG}/${filename}"
+        echo "Adding link ${filename}..."
+        curl --fail --header "JOB-TOKEN: $CI_JOB_TOKEN" \
+          --data-urlencode "name=${filename}" \
+          --data-urlencode "url=${url}" \
+          --data-urlencode "link_type=package" \
+          "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/releases/${CI_COMMIT_TAG}/assets/links"
+      done
+  after_script:
+    - rm -f release.keystore

@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "minAppVersion": "1.6.4",
+
+  "name": "Yggdrasil 06",
+
+  "peers": [
+    "## group-public ##",
+    "tls://192.0.2.1:49450?priority=20",
+    "tls://192.0.2.10:443?priority=20",
+    "## group-a ##",
+    "tls://198.51.100.1:2087?sni=example.net&priority=90",
+    "ws://198.51.100.1:2088?sni=example.net&priority=90",
+    "## group-b ##",
+    "tls://203.0.113.1:2087?sni=example.com&priority=10",
+    "ws://203.0.113.1:2088?sni=example.com&priority=10"
+  ],
+
+  "dns": [
+    "201:aaaa::53",
+    "201:bbbb::53"
+  ],
+
+  "serverAddress": "201:aaaa::1",
+  "serverPort": 40000,
+
+  "serverAddress2": "201:bbbb::1",
+  "serverPort2": 40000,
+
+  "runetRules": ["geoip:ru", "geosite:category-ru"],
+
+  "enableMulticast": false,
+
+  "subscriptionUrl": "http://[201:aaaa::1]:8080/config.json",
+
+  "global": {
+    "proxyMode": "all",
+
+    "proxyApps": ["com.browser.app", "com.messenger.app"],
+    "addProxyApps": ["com.new.app"],
+    "removeProxyApps": ["com.old.app"],
+
+    "bypassApps": ["com.bank.app", "com.carrier.app"],
+    "addBypassApps": ["com.new.bypass"],
+    "removeBypassApps": ["com.old.bypass"],
+
+    "remoteDns": ["1.1.1.1", "8.8.8.8", "9.9.9.9"],
+    "directDns": ["8.8.8.8", "77.88.8.88"],
+
+    "enableFakeDns": false,
+    "enableDnsRouting": true,
+    "enableDnsCache": true,
+
+    "trafficSniffing": 1,
+    "ipv6Mode": 1,
+    "bypassLan": true
+  },
+
+  "addProfiles": [
+    "vless://uuid@server:443?security=reality&sni=example.com&fp=chrome&pbk=KEY&sid=SID&type=tcp&flow=xtls-rprx-vision#my-vless",
+    "ss://method:password@server:8388#my-ss",
+    "hysteria2://password@server:443#my-hysteria"
+  ]
+}

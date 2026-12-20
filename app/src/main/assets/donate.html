@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root {
+  --bg: #121212;
+  --card: #1E1E1E;
+  --text: #E0E0E0;
+  --text2: #AAAAAA;
+  --accent: #BB86FC;
+  --accent2: #03DAC5;
+  --border: #333;
+  --btn: #333;
+  --btn-text: #E0E0E0;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #FAFAFA;
+    --card: #FFFFFF;
+    --text: #212121;
+    --text2: #757575;
+    --accent: #6200EE;
+    --accent2: #03DAC5;
+    --border: #E0E0E0;
+    --btn: #E0E0E0;
+    --btn-text: #333;
+  }
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.6;
+  padding: 16px;
+}
+h1 {
+  color: var(--accent);
+  font-size: 22px;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--accent);
+}
+p { margin-bottom: 12px; }
+.intro {
+  text-align: center;
+  margin-bottom: 20px;
+}
+.intro p { color: var(--text2); font-size: 14px; }
+.heart { font-size: 28px; }
+.crypto-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  margin: 12px 0;
+}
+.crypto-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.crypto-header svg {
+  margin-right: 8px;
+  flex-shrink: 0;
+}
+.crypto-name {
+  font-weight: bold;
+  font-size: 16px;
+  color: var(--accent2);
+}
+.crypto-ticker {
+  color: var(--text2);
+  font-size: 13px;
+  margin-left: 6px;
+}
+.addr-block {
+  margin: 8px 0;
+  padding: 8px 0;
+  border-top: 1px solid var(--border);
+}
+.addr-block:first-of-type {
+  border-top: none;
+  padding-top: 0;
+}
+.addr-label {
+  font-size: 12px;
+  color: var(--text2);
+  margin-bottom: 4px;
+}
+.addr-text {
+  font-family: monospace;
+  font-size: 12px;
+  word-break: break-all;
+  background: var(--bg);
+  padding: 8px;
+  border-radius: 6px;
+  margin-bottom: 8px;
+  user-select: all;
+  -webkit-user-select: all;
+}
+.addr-buttons {
+  display: flex;
+  gap: 8px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--btn);
+  color: var(--btn-text);
+  font-size: 13px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:active { opacity: 0.6; }
+.btn svg { vertical-align: middle; }
+.copied {
+  color: var(--accent2) !important;
+  border-color: var(--accent2) !important;
+}
+.qr-container {
+  display: none;
+  text-align: center;
+  margin-top: 8px;
+  padding: 12px;
+  background: white;
+  border-radius: 8px;
+}
+.qr-container img {
+  max-width: 200px;
+  image-rendering: pixelated;
+}
+.note {
+  font-size: 12px;
+  color: var(--text2);
+  font-style: italic;
+  margin-top: 4px;
+}
+</style>
+</head>
+<body>
+
+<div class="intro">
+  <div class="heart">❤️</div>
+  <h1>Пожертвования</h1>
+  <p>Спасибо, что используете SimbaBox!</p>
+  <p>Если приложение вам полезно, вы можете поддержать проект пожертвованием. Это помогает оплачивать серверы, развивать новые функции и поддерживать проект.</p>
+</div>
+
+<!-- TON -->
+<div class="crypto-card">
+  <div class="crypto-header">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="#0098EA"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zM7.902 6.697h8.196c1.505 0 2.462 1.628 1.705 2.94l-5.059 8.765a.86.86 0 0 1-1.488 0L6.199 9.637c-.758-1.314.197-2.94 1.703-2.94zm4.844 1.496v7.58l1.102-2.128 2.656-4.756a.465.465 0 0 0-.408-.696h-3.35zM7.9 8.195a.464.464 0 0 0-.408.694l2.658 4.754 1.102 2.13V8.195H7.9z"/></svg>
+    <span class="crypto-name">TON</span>
+    <span class="crypto-ticker">TON</span>
+  </div>
+  <div class="addr-block">
+    <div class="addr-label">TON</div>
+    <div class="addr-text" id="ton-addr">UQClEsAa5NfdbeTvzJTxmgpIV2ZGRKnRuIkVSmF6ZOi8M-Jt</div>
+    <div class="addr-buttons">
+      <span class="btn" onclick="copyAddr('ton-addr', this)">📋 Copy</span>
+      <span class="btn" onclick="showQR('ton-qr', 'ton', 'UQClEsAa5NfdbeTvzJTxmgpIV2ZGRKnRuIkVSmF6ZOi8M-Jt')">QR</span>
+    </div>
+    <div class="qr-container" id="ton-qr"></div>
+  </div>
+  <div class="addr-block">
+    <div class="addr-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="#26A17B" style="vertical-align:middle;margin-right:4px"><path d="M12 0C5.374 0 0 5.374 0 12s5.374 12 12 12 12-5.374 12-12S18.629 0 12 0zm5.666 7.424h-3.97v2.591h3.97v1.576H6.334V9.824h3.96V7.424h-3.96V5.848h11.332v1.576zm-3.97 5.442v.009c-.053 0-.396.028-1.697.028-1.04 0-1.478-.024-1.688-.028v-.009C7.563 12.68 5.564 12.15 5.564 11.512c0-.636 1.999-1.167 4.747-1.353v2.152c.213.016.661.043 1.706.043 1.255 0 1.623-.031 1.679-.043v-2.15c2.742.187 4.736.717 4.736 1.351 0 .636-1.994 1.166-4.736 1.354z"/></svg> USDT (TON)</div>
+    <div class="addr-text" id="ton-usdt-addr">UQClEsAa5NfdbeTvzJTxmgpIV2ZGRKnRuIkVSmF6ZOi8M-Jt</div>
+    <div class="addr-buttons">
+      <span class="btn" onclick="copyAddr('ton-usdt-addr', this)">📋 Copy</span>
+      <span class="btn" onclick="showQR('ton-usdt-qr', 'ton', 'UQClEsAa5NfdbeTvzJTxmgpIV2ZGRKnRuIkVSmF6ZOi8M-Jt')">QR</span>
+    </div>
+    <div class="qr-container" id="ton-usdt-qr"></div>
+  </div>
+</div>
+
+<!-- ETH -->
+<div class="crypto-card">
+  <div class="crypto-header">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="#627EEA"><path d="M11.944 17.97L4.58 13.62 11.943 24l7.37-10.38-7.372 4.35h.003zM12.056 0L4.69 12.223l7.365 4.354 7.365-4.35L12.056 0z"/></svg>
+    <span class="crypto-name">Ethereum</span>
+    <span class="crypto-ticker">ETH</span>
+  </div>
+  <div class="note">Доступны все EVM-совместимые сети (Ethereum, BSC, Polygon, Arbitrum, Optimism и др.)</div>
+  <div class="addr-block">
+    <div class="addr-label">ETH / ERC-20</div>
+    <div class="addr-text" id="eth-addr">0x5FbE60B8F323dD1f7746871335B7fa576C7310ed</div>
+    <div class="addr-buttons">
+      <span class="btn" onclick="copyAddr('eth-addr', this)">📋 Copy</span>
+      <span class="btn" onclick="showQR('eth-qr', 'ethereum', '0x5FbE60B8F323dD1f7746871335B7fa576C7310ed')">QR</span>
+    </div>
+    <div class="qr-container" id="eth-qr"></div>
+  </div>
+  <div class="addr-block">
+    <div class="addr-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="#26A17B" style="vertical-align:middle;margin-right:4px"><path d="M12 0C5.374 0 0 5.374 0 12s5.374 12 12 12 12-5.374 12-12S18.629 0 12 0zm5.666 7.424h-3.97v2.591h3.97v1.576H6.334V9.824h3.96V7.424h-3.96V5.848h11.332v1.576zm-3.97 5.442v.009c-.053 0-.396.028-1.697.028-1.04 0-1.478-.024-1.688-.028v-.009C7.563 12.68 5.564 12.15 5.564 11.512c0-.636 1.999-1.167 4.747-1.353v2.152c.213.016.661.043 1.706.043 1.255 0 1.623-.031 1.679-.043v-2.15c2.742.187 4.736.717 4.736 1.351 0 .636-1.994 1.166-4.736 1.354z"/></svg> USDT (ERC-20 / BEP-20 / и др.)</div>
+    <div class="addr-text" id="eth-usdt-addr">0x5FbE60B8F323dD1f7746871335B7fa576C7310ed</div>
+    <div class="addr-buttons">
+      <span class="btn" onclick="copyAddr('eth-usdt-addr', this)">📋 Copy</span>
+      <span class="btn" onclick="showQR('eth-usdt-qr', 'ethereum', '0x5FbE60B8F323dD1f7746871335B7fa576C7310ed')">QR</span>
+    </div>
+    <div class="qr-container" id="eth-usdt-qr"></div>
+  </div>
+</div>
+
+<!-- SOL -->
+<div class="crypto-card">
+  <div class="crypto-header">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="#9945FF"><path d="m23.8764 18.0313-3.962 4.1393a.9201.9201 0 0 1-.306.2106.9407.9407 0 0 1-.367.0742H.4599a.4689.4689 0 0 1-.2522-.0733.4513.4513 0 0 1-.1696-.1962.4375.4375 0 0 1-.0314-.2545.4438.4438 0 0 1 .117-.2298l3.9649-4.1393a.92.92 0 0 1 .3052-.2102.9407.9407 0 0 1 .3658-.0746H23.54a.4692.4692 0 0 1 .2523.0734.4531.4531 0 0 1 .1697.196.438.438 0 0 1 .0313.2547.4442.4442 0 0 1-.1169.2297zm-3.962-8.3355a.9202.9202 0 0 0-.306-.2106.941.941 0 0 0-.367-.0742H.4599a.4687.4687 0 0 0-.2522.0734.4513.4513 0 0 0-.1696.1961.4376.4376 0 0 0-.0314.2546.444.444 0 0 0 .117.2297l3.9649 4.1394a.9204.9204 0 0 0 .3052.2102c.1154.049.24.0744.3658.0746H23.54a.469.469 0 0 0 .2523-.0734.453.453 0 0 0 .1697-.1961.4382.4382 0 0 0 .0313-.2546.4444.4444 0 0 0-.1169-.2297zM.46 6.7225h18.7815a.9411.9411 0 0 0 .367-.0742.9202.9202 0 0 0 .306-.2106l3.962-4.1394a.4442.4442 0 0 0 .117-.2297.4378.4378 0 0 0-.0314-.2546.453.453 0 0 0-.1697-.196.469.469 0 0 0-.2523-.0734H4.7596a.941.941 0 0 0-.3658.0745.9203.9203 0 0 0-.3052.2102L.1246 5.9687a.4438.4438 0 0 0-.1169.2295.4375.4375 0 0 0 .0312.2544.4512.4512 0 0 0 .1692.196.4689.4689 0 0 0 .2518.0739z"/></svg>
+    <span class="crypto-name">Solana</span>
+    <span class="crypto-ticker">SOL</span>
+  </div>
+  <div class="addr-block">
+    <div class="addr-text" id="sol-addr">EfznFSTjNi4Ld82jmaLR88GuQt21UBkhbX4pdyUngSvL</div>
+    <div class="addr-buttons">
+      <span class="btn" onclick="copyAddr('sol-addr', this)">📋 Copy</span>
+      <span class="btn" onclick="showQR('sol-qr', 'solana', 'EfznFSTjNi4Ld82jmaLR88GuQt21UBkhbX4pdyUngSvL')">QR</span>
+    </div>
+    <div class="qr-container" id="sol-qr"></div>
+  </div>
+  <div class="addr-block">
+    <div class="addr-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="#26A17B" style="vertical-align:middle;margin-right:4px"><path d="M12 0C5.374 0 0 5.374 0 12s5.374 12 12 12 12-5.374 12-12S18.629 0 12 0zm5.666 7.424h-3.97v2.591h3.97v1.576H6.334V9.824h3.96V7.424h-3.96V5.848h11.332v1.576zm-3.97 5.442v.009c-.053 0-.396.028-1.697.028-1.04 0-1.478-.024-1.688-.028v-.009C7.563 12.68 5.564 12.15 5.564 11.512c0-.636 1.999-1.167 4.747-1.353v2.152c.213.016.661.043 1.706.043 1.255 0 1.623-.031 1.679-.043v-2.15c2.742.187 4.736.717 4.736 1.351 0 .636-1.994 1.166-4.736 1.354z"/></svg> USDT (SPL)</div>
+    <div class="addr-text" id="sol-usdt-addr">EfznFSTjNi4Ld82jmaLR88GuQt21UBkhbX4pdyUngSvL</div>
+    <div class="addr-buttons">
+      <span class="btn" onclick="copyAddr('sol-usdt-addr', this)">📋 Copy</span>
+      <span class="btn" onclick="showQR('sol-usdt-qr', 'solana', 'EfznFSTjNi4Ld82jmaLR88GuQt21UBkhbX4pdyUngSvL')">QR</span>
+    </div>
+    <div class="qr-container" id="sol-usdt-qr"></div>
+  </div>
+</div>
+
+<!-- XLM -->
+<div class="crypto-card">
+  <div class="crypto-header">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="#7D00FF"><path d="M12.003 1.716c-1.37 0-2.7.27-3.948.78A10.18 10.18 0 0 0 2.66 7.901a10.136 10.136 0 0 0-.797 3.954c0 .258.01.516.027.775a1.942 1.942 0 0 1-1.055 1.88L0 14.934v1.902l2.463-1.26.072-.032v.005l.77-.39.758-.385.066-.039 14.807-7.56 1.666-.847 3.392-1.732V2.694L17.792 5.86 3.744 13.025l-.104.055-.017-.115a8.286 8.286 0 0 1-.071-1.105c0-2.255.88-4.377 2.474-5.977a8.462 8.462 0 0 1 2.71-1.82 8.513 8.513 0 0 1 3.2-.654h.067a8.41 8.41 0 0 1 4.09 1.055l1.628-.83.126-.066a10.11 10.11 0 0 0-5.845-1.853zM24 7.143 5.047 16.808l-1.666.847L0 19.382v1.902l3.282-1.671 2.91-1.485 14.058-7.153.105-.055.016.115c.05.369.072.743.072 1.11 0 2.255-.88 4.383-2.475 5.978a8.461 8.461 0 0 1-2.71 1.82 8.305 8.305 0 0 1-3.2.654h-.06c-1.441 0-2.86-.369-4.102-1.061l-.066.033-1.683.857c.594.418 1.232.776 1.903 1.062a10.11 10.11 0 0 0 3.947.797 10.09 10.09 0 0 0 7.17-2.975 10.136 10.136 0 0 0 2.969-7.18c0-.259-.005-.523-.027-.781a1.942 1.942 0 0 1 1.055-1.88L24 9.044z"/></svg>
+    <span class="crypto-name">Stellar</span>
+    <span class="crypto-ticker">XLM</span>
+  </div>
+  <div class="addr-block">
+    <div class="addr-text" id="xlm-addr">GC3BOMHBQ6K5QEVD75OIFMEMABLANVG7RFQ3WXI4GI7BBSRO2QCDWBJP</div>
+    <div class="addr-buttons">
+      <span class="btn" onclick="copyAddr('xlm-addr', this)">📋 Copy</span>
+      <span class="btn" onclick="showQR('xlm-qr', 'stellar', 'GC3BOMHBQ6K5QEVD75OIFMEMABLANVG7RFQ3WXI4GI7BBSRO2QCDWBJP')">QR</span>
+    </div>
+    <div class="qr-container" id="xlm-qr"></div>
+  </div>
+</div>
+
+<!-- TRON -->
+<div class="crypto-card">
+  <div class="crypto-header">
+    <svg width="24" height="24" viewBox="0 0 32 32" fill="none"><circle fill="#EF0027" cx="16" cy="16" r="16"/><path d="M21.932 9.913L7.5 7.257l7.595 19.112 10.583-12.894-3.746-3.562zm-.232 1.17l2.208 2.099-6.038 1.093 3.83-3.192zm-5.142 2.973l-6.364-5.278 10.402 1.914-4.038 3.364zm-.453.934l-1.038 8.58L9.472 9.487l6.633 5.502zm.96.455l6.687-1.21-7.67 9.343.983-8.133z" fill="#FFF"/></svg>
+    <span class="crypto-name">TRON</span>
+    <span class="crypto-ticker">TRX</span>
+  </div>
+  <div class="addr-block">
+    <div class="addr-label">TRX</div>
+    <div class="addr-text" id="trx-addr">TNvfrrBbLpK62dC14bRjPhXbTVr8KBCtth</div>
+    <div class="addr-buttons">
+      <span class="btn" onclick="copyAddr('trx-addr', this)">📋 Copy</span>
+      <span class="btn" onclick="showQR('trx-qr', 'tron', 'TNvfrrBbLpK62dC14bRjPhXbTVr8KBCtth')">QR</span>
+    </div>
+    <div class="qr-container" id="trx-qr"></div>
+  </div>
+  <div class="addr-block">
+    <div class="addr-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="#26A17B" style="vertical-align:middle;margin-right:4px"><path d="M12 0C5.374 0 0 5.374 0 12s5.374 12 12 12 12-5.374 12-12S18.629 0 12 0zm5.666 7.424h-3.97v2.591h3.97v1.576H6.334V9.824h3.96V7.424h-3.96V5.848h11.332v1.576zm-3.97 5.442v.009c-.053 0-.396.028-1.697.028-1.04 0-1.478-.024-1.688-.028v-.009C7.563 12.68 5.564 12.15 5.564 11.512c0-.636 1.999-1.167 4.747-1.353v2.152c.213.016.661.043 1.706.043 1.255 0 1.623-.031 1.679-.043v-2.15c2.742.187 4.736.717 4.736 1.351 0 .636-1.994 1.166-4.736 1.354z"/></svg> USDT (TRC-20)</div>
+    <div class="addr-text" id="trx-usdt-addr">TNvfrrBbLpK62dC14bRjPhXbTVr8KBCtth</div>
+    <div class="addr-buttons">
+      <span class="btn" onclick="copyAddr('trx-usdt-addr', this)">📋 Copy</span>
+      <span class="btn" onclick="showQR('trx-usdt-qr', 'tron', 'TNvfrrBbLpK62dC14bRjPhXbTVr8KBCtth')">QR</span>
+    </div>
+    <div class="qr-container" id="trx-usdt-qr"></div>
+  </div>
+</div>
+
+<!-- LTC -->
+<div class="crypto-card">
+  <div class="crypto-header">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="#345D9D"><path d="M12 0a12 12 0 1012 12A12 12 0 0012 0zm-.2617 3.6777h2.584a.3425.3425 0 01.33.4356l-2.0312 6.918 1.9062-.582-.4082 1.3847-1.9238.5605-1.248 4.213h6.6757a.3425.3425 0 01.3282.4374l-.582 2a.4586.4586 0 01-.4395.3301H6.7324l1.7227-5.8223-1.9063.5801.42-1.3613 1.9101-.58 2.4219-8.1798a.4557.4557 0 01.4375-.334Z"/></svg>
+    <span class="crypto-name">Litecoin</span>
+    <span class="crypto-ticker">LTC</span>
+  </div>
+  <div class="addr-block">
+    <div class="addr-label">BIP-86 (Taproot)</div>
+    <div class="addr-text" id="ltc-addr">ltc1pf8p2a2hjpsnwj9grkzcevmswzl82spugkpznapuxl0rtf73uwtuqz80g8t</div>
+    <div class="addr-buttons">
+      <span class="btn" onclick="copyAddr('ltc-addr', this)">📋 Copy</span>
+      <span class="btn" onclick="showQR('ltc-qr', 'litecoin', 'ltc1pf8p2a2hjpsnwj9grkzcevmswzl82spugkpznapuxl0rtf73uwtuqz80g8t')">QR</span>
+    </div>
+    <div class="qr-container" id="ltc-qr"></div>
+  </div>
+</div>
+
+<!-- BTC -->
+<div class="crypto-card">
+  <div class="crypto-header">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="#F7931A"><path d="M23.638 14.904c-1.602 6.43-8.113 10.34-14.542 8.736C2.67 22.05-1.244 15.525.362 9.105 1.962 2.67 8.475-1.243 14.9.358c6.43 1.605 10.342 8.115 8.738 14.548v-.002zm-6.35-4.613c.24-1.59-.974-2.45-2.64-3.03l.54-2.153-1.315-.33-.525 2.107c-.345-.087-.705-.167-1.064-.25l.526-2.127-1.32-.33-.54 2.165c-.285-.067-.565-.132-.84-.2l-1.815-.45-.35 1.407s.975.225.955.236c.535.136.63.486.615.766l-1.477 5.92c-.075.166-.24.406-.614.314.015.02-.96-.24-.96-.24l-.66 1.51 1.71.426.93.242-.54 2.19 1.32.327.54-2.17c.36.1.705.19 1.05.273l-.51 2.154 1.32.33.545-2.19c2.24.427 3.93.257 4.64-1.774.57-1.637-.03-2.58-1.217-3.196.854-.193 1.5-.76 1.68-1.93h.01zm-3.01 4.22c-.404 1.64-3.157.75-4.05.53l.72-2.9c.896.23 3.757.67 3.33 2.37zm.41-4.24c-.37 1.49-2.662.735-3.405.55l.654-2.64c.744.18 3.137.524 2.75 2.084v.006z"/></svg>
+    <span class="crypto-name">Bitcoin</span>
+    <span class="crypto-ticker">BTC</span>
+  </div>
+  <div class="addr-block">
+    <div class="addr-label">BIP-86 (Taproot)</div>
+    <div class="addr-text" id="btc-addr">bc1pac7mr3lpksu3zr0wpwt5wcavcxf9frwxctm9m6yluxk30s9jp54sn7kvnw</div>
+    <div class="addr-buttons">
+      <span class="btn" onclick="copyAddr('btc-addr', this)">📋 Copy</span>
+      <span class="btn" onclick="showQR('btc-qr', 'bitcoin', 'bc1pac7mr3lpksu3zr0wpwt5wcavcxf9frwxctm9m6yluxk30s9jp54sn7kvnw')">QR</span>
+    </div>
+    <div class="qr-container" id="btc-qr"></div>
+  </div>
+</div>
+
+<!-- ZEC -->
+<div class="crypto-card">
+  <div class="crypto-header">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="#ECB244"><path d="M12 0A12 12 0 0 0 0 12a12.013 12.013 0 0 0 12 12 12 12 0 1 0 0-24zm-1.008 4.418h2.014v2.014l3.275-.002v1.826l-5.08 6.889h5.08v2.423h-3.275v2.006h-2.012v-2.006H7.72v-1.826l5.074-6.888H7.719V6.432h3.273V4.418z"/></svg>
+    <span class="crypto-name">Zcash</span>
+    <span class="crypto-ticker">ZEC</span>
+  </div>
+  <div class="addr-block">
+    <div class="addr-label">Transparent</div>
+    <div class="addr-text" id="zec-t-addr">t1Xa9JU6xEvdC7zKCHAofCEV4PkcNVtTBj9</div>
+    <div class="addr-buttons">
+      <span class="btn" onclick="copyAddr('zec-t-addr', this)">📋 Copy</span>
+      <span class="btn" onclick="showQR('zec-t-qr', 'zcash', 't1Xa9JU6xEvdC7zKCHAofCEV4PkcNVtTBj9')">QR</span>
+    </div>
+    <div class="qr-container" id="zec-t-qr"></div>
+  </div>
+  <div class="addr-block">
+    <div class="addr-label">Unified</div>
+    <div class="addr-text" id="zec-u-addr">u130ahymqnny8ltej5zdxmyvhjuy82zx5mcykm4az84yyxml5t587uqszgqj56pk4n5sa73xfzkssfgqth4myf72h497gthevgkt3tkqwk5jxe3s4d6w03rvak47e965fjtsgutzg56zjkkd56wnun2z7t0c2ljq7rz750uw7c3gg8cnga</div>
+    <div class="addr-buttons">
+      <span class="btn" onclick="copyAddr('zec-u-addr', this)">📋 Copy</span>
+      <span class="btn" onclick="showQR('zec-u-qr', 'zcash', 'u130ahymqnny8ltej5zdxmyvhjuy82zx5mcykm4az84yyxml5t587uqszgqj56pk4n5sa73xfzkssfgqth4myf72h497gthevgkt3tkqwk5jxe3s4d6w03rvak47e965fjtsgutzg56zjkkd56wnun2z7t0c2ljq7rz750uw7c3gg8cnga')">QR</span>
+    </div>
+    <div class="qr-container" id="zec-u-qr"></div>
+  </div>
+</div>
+
+<!-- XMR -->
+<div class="crypto-card">
+  <div class="crypto-header">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="#FF6600"><path d="M12 0C5.365 0 0 5.373 0 12.015c0 1.335.228 2.607.618 3.81h3.577V5.729L12 13.545l7.805-7.815v10.095h3.577c.389-1.203.618-2.475.618-3.81C24 5.375 18.635 0 12 0zm-1.788 15.307l-3.417-3.421v6.351H1.758C3.87 21.689 7.678 24 12 24s8.162-2.311 10.245-5.764h-5.04v-6.351l-3.386 3.421-1.788 1.79-1.814-1.79h-.005z"/></svg>
+    <span class="crypto-name">Monero</span>
+    <span class="crypto-ticker">XMR</span>
+  </div>
+  <div class="addr-block">
+    <div class="addr-text" id="xmr-addr">85g6rjBGVmJDyPSTcSKuA3HYtKNZMNc57E1tc9NS5VasaTZoFvjrhjENHavgxWCbLSMdTZD3YKtasQk42ZMYxtaW7xDQEYF</div>
+    <div class="addr-buttons">
+      <span class="btn" onclick="copyAddr('xmr-addr', this)">📋 Copy</span>
+      <span class="btn" onclick="showQR('xmr-qr', 'monero', '85g6rjBGVmJDyPSTcSKuA3HYtKNZMNc57E1tc9NS5VasaTZoFvjrhjENHavgxWCbLSMdTZD3YKtasQk42ZMYxtaW7xDQEYF')">QR</span>
+    </div>
+    <div class="qr-container" id="xmr-qr"></div>
+  </div>
+</div>
+
+<!-- NEAR -->
+<div class="crypto-card">
+  <div class="crypto-header">
+    <svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#00C08B"/><path d="M16.5 4.6h-1.42v8.7L9.08 4.6H6.79v15h1.42V10.9l6 8.7h2.29V4.6z" fill="#fff"/></svg>
+    <span class="crypto-name">NEAR</span>
+    <span class="crypto-ticker">NEAR</span>
+  </div>
+  <div class="addr-block">
+    <div class="addr-label">NEAR</div>
+    <div class="addr-text" id="near-addr">870ceb3a503f4e508e2c376d87a50cde5b64bd9bc882d795d0305557b38c3d74</div>
+    <div class="addr-buttons">
+      <span class="btn" onclick="copyAddr('near-addr', this)">📋 Copy</span>
+      <span class="btn" onclick="showQR('near-qr', 'near', '870ceb3a503f4e508e2c376d87a50cde5b64bd9bc882d795d0305557b38c3d74')">QR</span>
+    </div>
+    <div class="qr-container" id="near-qr"></div>
+  </div>
+  <div class="addr-block">
+    <div class="addr-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="#26A17B" style="vertical-align:middle;margin-right:4px"><path d="M12 0C5.374 0 0 5.374 0 12s5.374 12 12 12 12-5.374 12-12S18.629 0 12 0zm5.666 7.424h-3.97v2.591h3.97v1.576H6.334V9.824h3.96V7.424h-3.96V5.848h11.332v1.576zm-3.97 5.442v.009c-.053 0-.396.028-1.697.028-1.04 0-1.478-.024-1.688-.028v-.009C7.563 12.68 5.564 12.15 5.564 11.512c0-.636 1.999-1.167 4.747-1.353v2.152c.213.016.661.043 1.706.043 1.255 0 1.623-.031 1.679-.043v-2.15c2.742.187 4.736.717 4.736 1.351 0 .636-1.994 1.166-4.736 1.354z"/></svg> USDT (NEAR)</div>
+    <div class="addr-text" id="near-usdt-addr">870ceb3a503f4e508e2c376d87a50cde5b64bd9bc882d795d0305557b38c3d74</div>
+    <div class="addr-buttons">
+      <span class="btn" onclick="copyAddr('near-usdt-addr', this)">📋 Copy</span>
+      <span class="btn" onclick="showQR('near-usdt-qr', 'near', '870ceb3a503f4e508e2c376d87a50cde5b64bd9bc882d795d0305557b38c3d74')">QR</span>
+    </div>
+    <div class="qr-container" id="near-usdt-qr"></div>
+  </div>
+</div>
+
+<!-- PIVX -->
+<div class="crypto-card">
+  <div class="crypto-header">
+    <svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#5E3592"/><path d="M8.6 5.4h5.2c2.4 0 4.4 1.7 4.4 3.9s-2 3.9-4.4 3.9H10.8v5.4H8.6V5.4zm2.2 2.1v3.6h3c1.4 0 2.4-.8 2.4-1.8s-1-1.8-2.4-1.8h-3z" fill="#fff"/></svg>
+    <span class="crypto-name">PIVX</span>
+    <span class="crypto-ticker">PIVX</span>
+  </div>
+  <div class="addr-block">
+    <div class="addr-label">Transparent</div>
+    <div class="addr-text" id="pivx-t-addr">DHmgmzDewnrAJ6DMoQUGnH6dDAuxThgByg</div>
+    <div class="addr-buttons">
+      <span class="btn" onclick="copyAddr('pivx-t-addr', this)">📋 Copy</span>
+      <span class="btn" onclick="showQR('pivx-t-qr', 'pivx', 'DHmgmzDewnrAJ6DMoQUGnH6dDAuxThgByg')">QR</span>
+    </div>
+    <div class="qr-container" id="pivx-t-qr"></div>
+  </div>
+  <div class="addr-block">
+    <div class="addr-label">Shield</div>
+    <div class="addr-text" id="pivx-s-addr">ps1she40qldl0n7mkne7kn4nmn0rv2885yg7q9x9e69vcy3z0dlfxmda2z0cdv8eda35ktlx3wuwyd</div>
+    <div class="addr-buttons">
+      <span class="btn" onclick="copyAddr('pivx-s-addr', this)">📋 Copy</span>
+      <span class="btn" onclick="showQR('pivx-s-qr', 'pivx', 'ps1she40qldl0n7mkne7kn4nmn0rv2885yg7q9x9e69vcy3z0dlfxmda2z0cdv8eda35ktlx3wuwyd')">QR</span>
+    </div>
+    <div class="qr-container" id="pivx-s-qr"></div>
+  </div>
+</div>
+
+<!-- DASH -->
+<div class="crypto-card">
+  <div class="crypto-header">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="#008CE7"><path d="M3.21 9.967C.922 9.967.595 11.457.38 12.36.093 13.538 0 14.02 0 14.02h8.947c2.29 0 2.617-1.492 2.832-2.394.285-1.178.379-1.66.379-1.66zM15.72 2.26H6.982L6.26 6.307l7.884.01c3.885 0 5.03 1.41 4.997 3.748-.019 1.196-.537 3.225-.762 3.884-.598 1.753-1.827 3.749-6.435 3.744l-7.666-.004-.725 4.052h8.718c3.075 0 4.38-.36 5.767-.995 3.071-1.426 4.9-4.455 5.633-8.41C24.76 6.448 23.403 2.26 15.72 2.26z"/></svg>
+    <span class="crypto-name">Dash</span>
+    <span class="crypto-ticker">DASH</span>
+  </div>
+  <div class="addr-block">
+    <div class="addr-text" id="dash-addr">XxTFg2tZqmXCJTuHNxmGEDKF2MD7EHyY8c</div>
+    <div class="addr-buttons">
+      <span class="btn" onclick="copyAddr('dash-addr', this)">📋 Copy</span>
+      <span class="btn" onclick="showQR('dash-qr', 'dash', 'XxTFg2tZqmXCJTuHNxmGEDKF2MD7EHyY8c')">QR</span>
+    </div>
+    <div class="qr-container" id="dash-qr"></div>
+  </div>
+</div>
+
+<script>
+function copyAddr(id, btn) {
+  var text = document.getElementById(id).textContent.trim();
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(text);
+  } else {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+  }
+  btn.classList.add('copied');
+  btn.innerHTML = '✓ Copied';
+  setTimeout(function() {
+    btn.classList.remove('copied');
+    btn.innerHTML = '📋 Copy';
+  }, 2000);
+}
+
+function showQR(containerId, coin, addr) {
+  var container = document.getElementById(containerId);
+  if (container.style.display === 'block') {
+    container.style.display = 'none';
+    return;
+  }
+  // Generate QR using external API (works offline if cached, fallback to text)
+  var qrUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' + encodeURIComponent(addr);
+  container.innerHTML = '<img src="' + qrUrl + '" alt="QR" onerror="this.parentElement.innerHTML=\'<p style=color:#666>QR недоступен офлайн.<br>Скопируйте адрес вручную.</p>\'">';
+  container.style.display = 'block';
+}
+</script>
+
+</body>
+</html>

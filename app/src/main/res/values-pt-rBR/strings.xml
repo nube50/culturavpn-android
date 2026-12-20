@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="group_name">Nome do grupo</string>
+    <string name="group_default">Desagrupado</string>
+    <string name="document">Documento</string>
+    <string name="theme">Tema</string>
+    <string name="menu_about">Sobre</string>
+    <string name="menu_group">Grupo</string>
+    <string name="menu_configuration">Configuração</string>
+    <string name="logcat">Exportar informações de depuração</string>
+    <string name="version_x">Versão (%s)</string>
+    <string name="app_version">Versão</string>
+    <string name="oss_licenses">Licenças de código aberto</string>
+    <string name="telegram">Canal de atualização do telegram</string>
+    <string name="github">Código fonte</string>
+    <string name="project">Projeto</string>
+    <string name="app_desc">Um conjunto de ferramentas de proxy universal para Android, escrito em Kotlin.</string>
+    <string name="group_subscription_link">Link de inscrição</string>
+    <string name="group_update">Atualizar</string>
+    <string name="yggdrasil_my_address">Meu endereço</string>
+    <string name="yggdrasil_my_address_unavailable">Conecte a VPN para ver seu endereço Yggdrasil</string>
+    <string name="yggdrasil_peers_empty">Nenhuma conexão Yggdrasil ativa</string>
+    <string name="yggdrasil_peer_outbound">saída</string>
+    <string name="yggdrasil_peer_inbound">entrada</string>
+    <string name="yggdrasil_peers_refresh">Atualizar</string>
+    <string name="trace_route">Traceroute (MTR)</string>
+    <string name="trace_route_summary">Rastrear o caminho de rede até um host com estatísticas de tempo de ida e volta.</string>
+    <string name="trace_host_hint">Nome do host ou endereço IP</string>
+    <string name="trace_stop">Parar</string>
+    <string name="menu_help">Ajuda</string>
+    <string name="menu_donate">Doações</string>
+    <string name="check_update_release">Verificar atualizações</string>
+    <string name="check_update_release_sub">Verificar nova versão no GitLab</string>
+    <string name="yggdrasil_route_graph">Gráfico de rota</string>
+    <string name="yggdrasil_traffic_chart">Tráfego</string>
+</resources>

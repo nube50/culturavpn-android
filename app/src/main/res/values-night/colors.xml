@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="fab_color_progress">@color/material_light_white</color>
+    <color name="preference_simple_menu_background">#303030</color>
+
+    <!-- Support chat bubbles (dark theme). -->
+    <color name="support_bubble_client">#BB86FC</color>
+    <color name="support_bubble_operator">#2E3138</color>
+    <color name="support_bubble_client_text">#121212</color>
+    <color name="support_bubble_operator_text">#ECEFF1</color>
+</resources>

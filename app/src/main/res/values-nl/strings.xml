@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="logcat">Foutopsporing Informatie exporteren</string>
+    <string name="version_x">Versie (%s)</string>
+    <string name="app_version">Versie</string>
+    <string name="oss_licenses">Open source-licenties</string>
+    <string name="telegram">Telegram-update kanaal</string>
+    <string name="github">Broncode</string>
+    <string name="project">Project</string>
+    <string name="app_desc">De universele proxy-toolchain voor Android, geschreven in Kotlin.</string>
+    <string name="yggdrasil_my_address">Mijn adres</string>
+    <string name="yggdrasil_my_address_unavailable">Verbind VPN om uw Yggdrasil-adres te zien</string>
+    <string name="yggdrasil_peers_empty">Geen actieve Yggdrasil-verbindingen</string>
+    <string name="yggdrasil_peer_outbound">uitgaand</string>
+    <string name="yggdrasil_peer_inbound">inkomend</string>
+    <string name="yggdrasil_peers_refresh">Vernieuwen</string>
+    <string name="trace_route">Traceroute (MTR)</string>
+    <string name="trace_route_summary">Volg het netwerkpad naar een host met retourreistijdstatistieken.</string>
+    <string name="trace_host_hint">Hostnaam of IP-adres</string>
+    <string name="trace_stop">Stop</string>
+    <string name="menu_help">Help</string>
+    <string name="menu_donate">Donaties</string>
+    <string name="check_update_release">Controleer op updates</string>
+    <string name="check_update_release_sub">Controleer nieuwe versie op GitLab</string>
+    <string name="yggdrasil_route_graph">Routegrafiek</string>
+    <string name="yggdrasil_traffic_chart">Verkeer</string>
+</resources>

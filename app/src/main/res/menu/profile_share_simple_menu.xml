@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/action_ygg_my_address"
+        android:title="@string/yggdrasil_my_address" />
+    <item
+        android:id="@+id/action_standard_qr"
+        android:title="@string/share_qr_nfc" />
+    <item
+        android:id="@+id/action_standard_clipboard"
+        android:title="@string/action_export_clipboard" />
+    <item
+        android:id="@+id/action_standard_export_file"
+        android:title="@string/action_export_file" />
+</menu>

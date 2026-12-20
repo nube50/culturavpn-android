@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="logcat">Esporta informazioni di debug</string>
+    <string name="version_x">Versione (%s)</string>
+    <string name="app_version">Versione</string>
+    <string name="oss_licenses">Licenze open source</string>
+    <string name="telegram">Canale di aggiornamento di Telegram</string>
+    <string name="github">Codice sorgente</string>
+    <string name="project">Progetto</string>
+    <string name="app_desc">La toolchain proxy universale per Android, scritta in Kotlin.</string>
+    <string name="yggdrasil_my_address">Il mio indirizzo</string>
+    <string name="yggdrasil_my_address_unavailable">Connetti la VPN per vedere il tuo indirizzo Yggdrasil</string>
+    <string name="yggdrasil_peers_empty">Nessuna connessione Yggdrasil attiva</string>
+    <string name="yggdrasil_peer_outbound">in uscita</string>
+    <string name="yggdrasil_peer_inbound">in entrata</string>
+    <string name="yggdrasil_peers_refresh">Aggiorna</string>
+    <string name="trace_route">Traceroute (MTR)</string>
+    <string name="trace_route_summary">Traccia il percorso di rete verso un host con statistiche sui tempi di andata e ritorno.</string>
+    <string name="trace_host_hint">Nome host o indirizzo IP</string>
+    <string name="trace_stop">Ferma</string>
+    <string name="menu_help">Guida</string>
+    <string name="menu_donate">Donazioni</string>
+    <string name="check_update_release">Verifica aggiornamenti</string>
+    <string name="check_update_release_sub">Verifica nuova versione su GitLab</string>
+    <string name="yggdrasil_route_graph">Grafico percorso</string>
+    <string name="yggdrasil_traffic_chart">Traffico</string>
+</resources>

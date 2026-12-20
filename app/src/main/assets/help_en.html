@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root {
+  --bg: #121212;
+  --card: #1E1E1E;
+  --text: #E0E0E0;
+  --text2: #AAAAAA;
+  --accent: #BB86FC;
+  --accent2: #03DAC5;
+  --border: #333;
+  --red: #F44336;
+  --yellow: #FFCA28;
+  --blue: #42A5F5;
+  --green: #4CAF50;
+  --orange: #FFB74D;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #FAFAFA;
+    --card: #FFFFFF;
+    --text: #212121;
+    --text2: #757575;
+    --accent: #6200EE;
+    --accent2: #03DAC5;
+    --border: #E0E0E0;
+    --red: #D32F2F;
+    --yellow: #F9A825;
+    --blue: #1565C0;
+    --green: #2E7D32;
+    --orange: #EF6C00;
+  }
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.6;
+  padding: 16px;
+}
+h1 {
+  color: var(--accent);
+  font-size: 22px;
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--accent);
+}
+h2 {
+  color: var(--accent2);
+  font-size: 18px;
+  margin-top: 24px;
+  margin-bottom: 8px;
+  padding-left: 8px;
+  border-left: 3px solid var(--accent2);
+}
+h3 {
+  font-size: 15px;
+  margin-top: 16px;
+  margin-bottom: 4px;
+  color: var(--text);
+}
+p { margin-bottom: 12px; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  margin: 12px 0;
+}
+.toc {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin: 0 0 20px 0;
+}
+.toc-title {
+  font-weight: bold;
+  font-size: 16px;
+  margin-bottom: 8px;
+  color: var(--accent);
+}
+.toc a {
+  display: block;
+  color: var(--accent2);
+  text-decoration: none;
+  padding: 4px 0;
+  font-size: 14px;
+}
+.toc a:active { opacity: 0.6; }
+ul {
+  margin: 8px 0 12px 0;
+  padding-left: 20px;
+}
+li { margin-bottom: 6px; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+}
+td, th {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  text-align: left;
+}
+th {
+  background: var(--card);
+  font-weight: bold;
+}
+.indicator {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+.ind-red { background: var(--red); }
+.ind-yellow { background: var(--yellow); }
+.ind-blue { background: var(--blue); }
+.ind-green { background: var(--green); }
+.btn-state {
+  display: inline-block;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  vertical-align: middle;
+  margin-right: 8px;
+  border: 2px solid var(--border);
+}
+.btn-idle { background: var(--text2); }
+.btn-connecting { background: var(--orange); }
+.btn-connected { background: var(--accent); }
+.peer-icon {
+  display: inline-block;
+  font-size: 16px;
+  vertical-align: middle;
+  margin-right: 4px;
+}
+.tip {
+  background: var(--card);
+  border-left: 3px solid var(--orange);
+  border-radius: 0 8px 8px 0;
+  padding: 10px 14px;
+  margin: 12px 0;
+  font-size: 14px;
+  color: var(--text2);
+}
+.tip::before {
+  content: "💡 ";
+}
+.divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 20px 0;
+}
+code {
+  background: var(--card);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 13px;
+}
+</style>
+</head>
+<body>
+
+<h1>SimbaBox — Help</h1>
+
+<div class="toc">
+  <div class="toc-title">Contents</div>
+  <a href="#add-config">1. Adding a configuration</a>
+  <a href="#start-stop">2. Starting and stopping the VPN</a>
+  <a href="#vpn-mode">3. VPN mode: all or selected apps</a>
+  <a href="#blacklist">4. Always-bypass apps</a>
+  <a href="#overseas">5. 🏖 Overseas mode</a>
+  <a href="#indicators">6. Connection indicators</a>
+  <a href="#yggdrasil">7. Yggdrasil</a>
+  <a href="#subscription">8. Configuration subscriptions</a>
+  <a href="#tools">9. Tools</a>
+  <a href="#settings">10. Settings</a>
+  <a href="#support">11. Technical support</a>
+  <a href="#groups-routes">12. Groups and routes</a>
+  <a href="#troubleshooting">13. Troubleshooting</a>
+  <a href="#planb">14. 🅱️ Plan B</a>
+</div>
+
+<hr class="divider">
+
+<!-- 1 -->
+<h2 id="add-config">1. Adding a configuration</h2>
+<p>Tap <b>+</b> in the top-right corner of the main screen. Any configuration — VLESS, Shadowsocks, Trojan, <b>Yggdrasil</b>, WireGuard, Hysteria, etc. — can be added in one of the ways below:</p>
+<div class="card">
+  <ul>
+    <li><b>Scan a QR code</b> — point the camera at a QR (works for Yggdrasil too)</li>
+    <li><b>Import from clipboard</b> — copy a link (<code>vless://</code>, <code>ss://</code>, <code>trojan://</code>, <code>ygg://</code>) and tap</li>
+    <li><b>Import a file</b> — pick a .json or .txt file</li>
+    <li><b>Manual setup</b> — pick the protocol and fill the fields</li>
+  </ul>
+</div>
+<div class="tip">For Yggdrasil over QR/link, <b>no manual setup is required</b> — the private key, peers, proxy nodes, and <a href="#subscription">subscription URL</a> come preconfigured. Manual setup is only needed when you generate your own node from scratch.</div>
+
+<h3>Share a configuration</h3>
+<p>Long-press the profile → <b>Share</b>:</p>
+<div class="card">
+  <ul>
+    <li><b>QR code</b> — to scan on another device. The QR dialog has a <b>Copy</b> button that copies the link to the clipboard</li>
+    <li><b>To clipboard</b> — a standard or universal link</li>
+    <li><b>Export to file</b> — .txt or .json for transfer</li>
+    <li><b>My address</b> (Yggdrasil only) — shows your current Yggdrasil IPv6 address as a QR plus copy</li>
+  </ul>
+</div>
+
+<hr class="divider">
+
+<!-- 2 -->
+<h2 id="start-stop">2. Starting and stopping the VPN</h2>
+<p>Tap the large round button at the bottom of the screen.</p>
+
+<table>
+  <tr>
+    <th>State</th>
+    <th>Description</th>
+  </tr>
+  <tr>
+    <td style="text-align:center">
+      <svg width="36" height="36" viewBox="0 0 24 24"><path d="M 19.73 22 L 21 20.73 L 3.27 3 L 2 4.27 Z" fill="#aaa"/><clipPath id="cm"><path d="M 0 0 L 24 0 L 24 24 L 0 24 Z M 4.54 1.73 L 3.27 3 L 21 20.73 L 22.27 19.46 Z"/></clipPath><path clip-path="url(#cm)" d="M17.68,9l-1.59,7L12.7,14.89l5-5.93M10,10.08l-3.57,3L5,12.55l5-2.47M21.25,2.28L0,12.8l6.83,2.57,9.76-8.21L9.26,15.89l8.29,2.67,3.7-16.27h0ZM 9.45 17.56 L 9.46 22 L 12.09 18.41 L 9.45 17.56 Z" fill="#aaa"/></svg>
+      <br><small>Off</small>
+    </td>
+    <td>VPN is inactive. Tap to connect.</td>
+  </tr>
+  <tr>
+    <td style="text-align:center">
+      <svg width="36" height="36" viewBox="0 0 24 24"><path d="M17.68,9l-1.59,7L12.7,14.89l5-5.93M10,10.08l-3.57,3L5,12.55l5-2.47M21.25,2.28L0,12.8l6.83,2.57,9.76-8.21L9.26,15.89l8.29,2.67,3.7-16.27h0ZM 9.45 17.56 L 9.46 22 L 12.09 18.41 L 9.45 17.56 Z" fill="var(--accent)"/></svg>
+      <br><small>Connected</small>
+    </td>
+    <td>VPN is running. Tap to disconnect.</td>
+  </tr>
+</table>
+
+<div class="tip">On first launch Android will ask for VPN permission — grant it.</div>
+
+<hr class="divider">
+
+<!-- 3 -->
+<h2 id="vpn-mode">3. VPN mode</h2>
+<p>The toolbar (top-right) has a quick toggle for the mode:</p>
+
+  <table>
+    <tr>
+      <th>Icon</th>
+      <th>Mode</th>
+      <th>Description</th>
+    </tr>
+    <tr>
+      <td style="text-align:center"><svg width="28" height="28" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#F44336"/></svg></td>
+      <td><b>All apps</b></td>
+      <td>All traffic goes through the VPN</td>
+    </tr>
+    <tr>
+      <td style="text-align:center"><svg width="28" height="28" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#F44336" stroke-width="2"/></svg></td>
+      <td><b>Selected</b></td>
+      <td>Only the chosen apps</td>
+    </tr>
+  </table>
+
+<p>Tap the button to switch modes. The app list is configured under <b>Settings → Per-app VPN mode</b>.</p>
+
+<div class="tip">Even in "All apps" mode, apps on the <a href="#blacklist">always-bypass list</a> are excluded from the VPN. In "Selected apps" mode, add only the browser or messenger you need — everything else will bypass the VPN.</div>
+
+<hr class="divider">
+
+<!-- 4 -->
+<h2 id="blacklist">4. Always-bypass apps</h2>
+<p>Apps on the always-bypass list <b>always</b> go directly, bypassing the VPN — regardless of proxy mode or profile type (including Yggdrasil).</p>
+
+<div class="card">
+  <h3>Why is this needed?</h3>
+  <p>Some apps misbehave through a VPN: banking apps, corporate VPNs, apps tied to a specific IP. Add them to the always-bypass list and they'll always go direct.</p>
+</div>
+
+<div class="tip">A typical configuration ships with the list pre-populated with common Russian apps (Sberbank, Yandex, VK, Mail, etc.). You only need to change it if one of your apps misbehaves through the VPN and isn't already listed.</div>
+
+<h3>How to configure</h3>
+<p><b>Settings → Routes → Always-bypass apps</b></p>
+<div class="card">
+  <ul>
+    <li>Check the apps that should bypass the VPN</li>
+    <li>Use the search box to find apps by display name or package</li>
+    <li>The setting applies regardless of VPN mode (all/selected)</li>
+  </ul>
+</div>
+
+<div class="tip">Consider adding banking apps, carrier apps, and other services that refuse to work through a VPN.</div>
+
+<hr class="divider">
+
+<!-- 5 -->
+<h2 id="overseas">5. 🏖 Overseas mode</h2>
+<p>Designed for Russians abroad: changes how the always-bypass list behaves so banking apps, Госуслуги and other services tied to a Russian IP keep working as if you were at home.</p>
+
+<div class="card">
+  <h3>How it works</h3>
+  <p>With the mode off, blacklisted apps bypass the VPN entirely — Android sends their traffic straight through your cellular/Wi-Fi network. If you're abroad, banking apps see a foreign IP and block access.</p>
+  <p>With the mode on, the same apps <b>stay</b> inside the VPN tunnel and are routed through the configuration's RU node (the <b>Server address 2</b> field). Russian IP — apps work.</p>
+</div>
+
+<h3>How to enable</h3>
+<p><b>Settings → Routes → Overseas mode</b> (the switch right under the always-bypass list).</p>
+
+<div class="tip">When the mode is on, a 🏖 icon is appended to the "SimbaBox" title at the top of the main screen. Tap the title for a short reminder of how to turn it off.</div>
+
+<div class="tip">The mode only matters for configurations that have an RU node (the <b>Server address 2</b> field). Without it, blacklisted apps will route through the main proxy and may still see a foreign IP.</div>
+
+<hr class="divider">
+
+<!-- 5 -->
+<h2 id="indicators">6. Connection indicators</h2>
+<p>The coloured indicator to the left of the profile shows the server connectivity state:</p>
+
+<table>
+  <tr>
+    <th>Indicator</th>
+    <th>Meaning</th>
+  </tr>
+  <tr>
+    <td style="text-align:center"><span class="indicator ind-red"></span></td>
+    <td>Nothing reachable</td>
+  </tr>
+  <tr>
+    <td style="text-align:center"><span class="indicator ind-yellow"></span></td>
+    <td>Only the RU server is reachable</td>
+  </tr>
+  <tr>
+    <td style="text-align:center"><span class="indicator ind-blue"></span></td>
+    <td>Only the Global server is reachable</td>
+  </tr>
+  <tr>
+    <td style="text-align:center"><span class="indicator ind-green"></span></td>
+    <td>All servers reachable</td>
+  </tr>
+</table>
+
+<p>The probe runs every 10 s when everything is UP and every 1 s while any probe is failing.</p>
+
+<div class="tip">For non-Yggdrasil profiles two URL pings are used: Global and RU. Configure them under <b>Settings → Connection test URLs</b>. If a URL is blank, the indicator won't change.</div>
+
+<div class="tip">A <b>🅱️</b> badge to the left of the square indicator means <a href="#planb">Plan B</a> is active right now — the emergency anti-blocking mode (see chapter 14).</div>
+
+<hr class="divider">
+
+<!-- 6 -->
+<h2 id="yggdrasil">7. Yggdrasil</h2>
+<p>Yggdrasil is an overlay network on top of the internet with its own IPv6 addressing (<code>200::/7</code>). SimbaBox runs as a Yggdrasil node and routes traffic through a proxy node inside the overlay.</p>
+
+<h3>Yggdrasil profile</h3>
+<div class="card">
+  <ul>
+    <li><b>Private key</b> — Ed25519 (64 hex bytes). Determines your Yggdrasil address. The <b>Generate key</b> button creates a new one</li>
+    <li><b>Peers</b> — addresses of neighbouring nodes (see Peer Editor below)</li>
+    <li><b>DNS</b> — overlay DNS servers (IPv6 in <code>300::/8</code>), used for <code>.ygg</code> / <code>.anon</code> / <code>.srv</code> and everything else</li>
+    <li><b>Main proxy node</b> (<code>serverAddress</code> + <code>serverPort</code>) — Global exit. All traffic not matched by the RU rules goes here</li>
+    <li><b>RU proxy node</b> (<code>serverAddress2</code>) plus <code>runetRules</code> (<code>geoip:ru</code>, <code>geosite:category-ru</code>) — Runet exit for Russian services</li>
+    <li><b>Multicast</b> — auto-discovery of Yggdrasil nodes on the local Wi-Fi (requires root)</li>
+    <li><b>Port forwarding</b> — comma-separated port list (e.g. <code>8022,9022</code>). Each port listens on the device's Yggdrasil address and is forwarded to <code>127.0.0.1</code> locally. Useful for SSH/rsync/a web server on the phone over the overlay without a public IP</li>
+  </ul>
+</div>
+
+<h3>Peer Editor</h3>
+<p>Tap <b>Peers</b> in profile settings:</p>
+<div class="card">
+  <ul>
+    <li>Add a peer from the public list (see section 8)</li>
+    <li>Manual entry: <code>tls://host:port?priority=N&sni=...</code></li>
+    <li>Drag to change priority (higher in the list = more preferred)</li>
+    <li>The country flag is detected automatically by IP</li>
+    <li><b>Raw editor</b> mode — edit the entire list as plain text</li>
+    <li><code>?failback=1</code> parameter — the peer only connects when everything else is down (e.g. paid or slow backup nodes)</li>
+  </ul>
+</div>
+<div class="tip">Sweet spot: <b>3–5</b> stable peers with low ping. More peers is not better — they complicate the spanning tree and can cause instability.</div>
+
+<h3>Auto-recovery</h3>
+<p>If both proxy nodes become unreachable, SimbaBox applies the following steps in order:</p>
+<ol>
+  <li>After 15 s — <code>RetryPeersNow</code>: force reconnecting all peers</li>
+  <li>After 30 s — restart the Yggdrasil gVisor bridge</li>
+  <li>After 10 failed bridge restarts — full Yggdrasil node restart with spanning-tree rebuild</li>
+</ol>
+
+<hr class="divider">
+
+<!-- 7 -->
+<h2 id="subscription">8. Configuration subscriptions</h2>
+<p>A Yggdrasil profile can have a <b>subscription URL</b> — an HTTP endpoint returning JSON that SimbaBox polls for updated settings.</p>
+
+<div class="tip">A ready-made configuration delivered via QR or link already has its subscription wired up. You don't need to set it manually — it updates in the background and every change (peers, support address, proxy nodes) arrives automatically.</div>
+
+<div class="card">
+  <h3>What a subscription can push</h3>
+  <ul>
+    <li>A new peer list</li>
+    <li>Updated proxy-node addresses (main / RU)</li>
+    <li>DNS servers</li>
+    <li>Global settings: app lists, DNS policy, proxy mode, support address</li>
+    <li>Minimum required app version (<code>minAppVersion</code>)</li>
+  </ul>
+</div>
+
+<h3>When it updates</h3>
+<ul>
+  <li>At VPN start — as soon as the first peer comes up</li>
+  <li>In the background every 30 minutes while the VPN is running</li>
+  <li>The server version is compared to the local one; without a <code>version</code> bump the subscription is considered current</li>
+</ul>
+
+<div class="tip">The subscription URL must be reachable from the device (typically an IPv6 inside the same Yggdrasil overlay, e.g. <code>http://[300:abc::cabc]/name/</code>).</div>
+
+<hr class="divider">
+
+<!-- 8 -->
+<h2 id="tools">9. Tools</h2>
+<p>Three tabs are available: <b>Yggdrasil</b>, <b>Network</b>, <b>Backup</b>.</p>
+
+<h3>Yggdrasil tab</h3>
+
+<h3>Route Graph</h3>
+<p>Traffic route visualisation:</p>
+<div class="card">
+  <table>
+    <tr>
+      <th>Element</th>
+      <th>Meaning</th>
+    </tr>
+    <tr>
+      <td><span class="btn-state" style="background:var(--accent);width:20px;height:20px"></span> ME</td>
+      <td>Your device</td>
+    </tr>
+    <tr>
+      <td><span class="btn-state" style="background:var(--orange);width:20px;height:20px"></span> Orange</td>
+      <td>The peer carrying your traffic</td>
+    </tr>
+    <tr>
+      <td><span class="btn-state" style="background:var(--blue);width:20px;height:20px"></span> Blue</td>
+      <td>Global exit node</td>
+    </tr>
+    <tr>
+      <td><span class="btn-state" style="background:var(--yellow);width:20px;height:20px"></span> Yellow</td>
+      <td>RU exit node</td>
+    </tr>
+  </table>
+</div>
+
+<h3>Active Peers</h3>
+<p>List of connected Yggdrasil peers (refreshes every 30 s):</p>
+<div class="card">
+  <table>
+    <tr>
+      <th>Icon</th>
+      <th>Meaning</th>
+    </tr>
+    <tr>
+      <td><span class="peer-icon" style="color:var(--green)">▲</span></td>
+      <td>Peer on the active route</td>
+    </tr>
+    <tr>
+      <td><span class="peer-icon" style="color:var(--green)">🟢</span></td>
+      <td>Peer connected</td>
+    </tr>
+    <tr>
+      <td><span class="peer-icon" style="color:var(--red)">🔴</span></td>
+      <td>Peer unavailable</td>
+    </tr>
+  </table>
+</div>
+
+<h3>Public Peers</h3>
+<p>Browse and add public Yggdrasil peers from the <b>yggdrasil-network/public-peers</b> GitHub registry:</p>
+<div class="card">
+  <ul>
+    <li>Tap the <b>Public Peers</b> header or the refresh button</li>
+    <li>TCP ping and country flag are shown for each peer</li>
+    <li>Peers are sorted by ping — fastest first</li>
+    <li>The <b>+</b> button adds the peer to the current profile with priority 10</li>
+  </ul>
+</div>
+<div class="tip">A Yggdrasil profile must be selected. Add 3–5 peers with the lowest ping from your region.</div>
+
+<h3>Network tab</h3>
+
+<h3>STUN test</h3>
+<p>Checks the NAT type and shows the public IP/port as seen by an external STUN server. Helps diagnose UDP-protocol issues (QUIC, WireGuard).</p>
+
+<h3>Traceroute / MTR</h3>
+<p>Traces the route to a host through the VPN (ICMP unprivileged):</p>
+<ul>
+  <li>Each hop with its IP and average RTT</li>
+  <li>Shows packet loss on intermediate nodes</li>
+  <li>Handy for verifying which servers traffic is really going through</li>
+</ul>
+
+<h3>Traffic</h3>
+<p>Real-time RX/TX speed chart, refreshed every second. 5-minute history. Works for any profile type.</p>
+
+<h3>Backup tab</h3>
+<p>Export / import configuration:</p>
+<ul>
+  <li>Export all profiles, groups, and subscriptions to a file</li>
+  <li>Import a previously saved file</li>
+  <li>Export the Yggdrasil subscription as JSON (to migrate settings to another device)</li>
+</ul>
+
+<hr class="divider">
+
+<!-- 9 -->
+<h2 id="settings">10. Settings</h2>
+<p>Main knobs are under <b>Settings</b> in the drawer:</p>
+
+<h3>General</h3>
+<div class="card">
+  <ul>
+    <li><b>Auto-update</b> — periodic check and download of a new APK</li>
+    <li><b>Auto-connect</b> — start the VPN when the app opens</li>
+    <li><b>Night theme</b> — light / dark / system</li>
+    <li><b>MTU</b> — packet size for the tun interface (default 9000)</li>
+    <li><b>Speed interval</b> — how often the traffic counters refresh</li>
+    <li><b>Wake lock</b> — keeps the CPU awake for VPN stability on older devices</li>
+    <li><b>Log level</b> — verbosity written to <code>simbabox.log</code></li>
+  </ul>
+</div>
+
+<h3>Routes</h3>
+<div class="card">
+  <ul>
+    <li><b>Proxied apps / always-bypass</b> — see sections 3 and 4</li>
+    <li><b>Bypass LAN</b> — local networks bypass the VPN (needed for networked Wi-Fi, printers, etc.)</li>
+    <li><b>Sniffing</b> — sing-box inspects the first packet to detect the destination domain (needed for domain-based rules)</li>
+    <li><b>Resolve destination</b> — resolve destination IPs in sing-box (rather than the kernel)</li>
+    <li><b>IPv6 mode</b> — prefer / only / disable</li>
+    <li><b>Rule provider</b> — SagerNet (default, includes <code>geoip:ru</code> and <code>geosite:category-ru</code>) or another</li>
+  </ul>
+</div>
+
+<h3>DNS</h3>
+<div class="card">
+  <ul>
+    <li><b>Remote DNS</b> — DNS servers for proxied traffic. Multi-upstream fallback: if one DNS returns NXDOMAIN or EOF, the next is tried automatically. Supports <code>.ygg</code>/<code>.srv</code>/<code>.anon</code> (ALFIS)</li>
+    <li><b>Direct DNS</b> — DNS for direct traffic (bypass)</li>
+    <li><b>FakeDNS</b> — generates fake IPs for domains (speeds up DNS but is incompatible with ALFIS and <code>nslookup</code>). Off by default</li>
+    <li><b>DNS Routing</b> — route DNS queries according to the router rules</li>
+    <li><b>DNS Cache</b> — cache responses</li>
+  </ul>
+</div>
+
+<h3>Connection test URLs</h3>
+<p>For non-Yggdrasil profiles, two URLs are used to determine Global and RU server availability. They feed the indicator colour (see section 5).</p>
+
+<h3>Clash API</h3>
+<p>Enables the built-in <b>yacd</b> dashboard — open it from <b>Network</b> in the drawer. It shows active connections, their traffic, and sing-box logs.</p>
+
+<hr class="divider">
+
+<!-- 10 -->
+<h2 id="support">11. Technical support</h2>
+<p>If a <b>support address</b> is set in settings (usually delivered by the subscription), a <b>Technical support</b> entry appears in the drawer. This is a two-way chat with an engineer: you ask questions, support answers and, if needed, looks at your log.</p>
+
+<div class="card">
+  <h3>Important — works only with Yggdrasil</h3>
+  <p>The support chat is tied to the <b>Yggdrasil address</b> of the active configuration: the operator replies to that specific address. If you connect via VLESS/Shadowsocks/Trojan or any other non-Yggdrasil proxy, the menu entry stays visible but the chat screen shows "Pick a Yggdrasil configuration and start the VPN".</p>
+</div>
+
+<div class="card" style="border-left:3px solid var(--orange);padding-left:14px">
+  <h3>Switching configurations</h3>
+  <p>Each Yggdrasil configuration has a unique IPv6 address inside the overlay, and chat history is stored <b>separately per address</b>. If you switch to a different profile, a separate chat opens, bound to the new address. Replies the operator sent to the old address stay in the old chat.</p>
+  <p>To resume a conversation, come back to the same profile you opened the request from — the history and any pending replies pick up automatically.</p>
+</div>
+
+<h3>How to send the first message (ticket)</h3>
+<ol>
+  <li>Open <b>Technical support</b> from the drawer</li>
+  <li>Describe the problem in the text field</li>
+  <li>Tap <b>Create request</b></li>
+  <li>Wait for confirmation — a dialog "Request sent. Support access enabled." appears</li>
+</ol>
+
+<div class="card">
+  <h3>What is sent with the first message</h3>
+  <ul>
+    <li>Your problem description</li>
+    <li>Your Yggdrasil address (the reply identifier)</li>
+    <li>The last 1 MB of <code>simbabox.log</code>, compressed — technical info on recent connections, errors and DNS lookups</li>
+  </ul>
+</div>
+
+<h3>Conversation</h3>
+<p>After the first message the screen turns into a chat. You just write messages and read the operator's replies:</p>
+<div class="card">
+  <ul>
+    <li>Your messages — <b>on the right</b>, operator replies — <b>on the left</b></li>
+    <li>Messages refresh automatically every ~15 s while the chat screen is open</li>
+    <li>History is stored locally and survives app restarts</li>
+    <li>If a message can't be sent right away (e.g. the network briefly drops), the app retries automatically. While it's pending, a ⏳ icon appears next to it; once delivered, it switches to ✓</li>
+    <li>Follow-up messages no longer attach a log — if support needs a fresh one, they'll ask</li>
+  </ul>
+</div>
+
+<div class="tip">You can close the app — history won't be lost. But new replies only appear when you re-open the chat screen.</div>
+
+<h3>Chat menu (⋮)</h3>
+<p>The top-right corner of the chat screen has a menu with two actions:</p>
+<div class="card">
+  <ul>
+    <li><b>Clear chat</b> — removes the chat history <b>on your device</b>. The operator gets a short notice so they don't lose context. The support account stays active, you can keep writing.</li>
+    <li><b>Close request</b> — finishes the ticket. Support's read access to <code>simbabox.log</code> is disabled, the input box is hidden, and the operator sees the thread as "closed". History is preserved and scrollable. To start writing again, tap <b>Open a new request</b> in the same screen.</li>
+  </ul>
+</div>
+
+<h3>Remote diagnostics</h3>
+<p>After the first message is sent, the remote-diagnostics mode is activated automatically. While the VPN is running and the request is not closed, a support engineer can connect to your device over a secure channel and read <code>simbabox.log</code>.</p>
+
+<div class="tip">Access is granted only to support keys delivered via the subscription. Commands are limited to reading the log — no shell, no access to other apps' files. The channel closes when the VPN stops or when you tap "Close request".</div>
+
+<p>The VPN must be active at send time — if it's off, you'll see the message "Turn on VPN to send a request".</p>
+
+<hr class="divider">
+
+<!-- 11 -->
+<h2 id="groups-routes">12. Groups and routes</h2>
+
+<h3>Groups</h3>
+<p>The <b>Groups</b> drawer entry organises profiles into groups:</p>
+<ul>
+  <li>Regular group — created by hand</li>
+  <li>Subscription — imports a set of servers from a URL (<code>vmess+vless+trojan</code> / clash yaml / sing-box json)</li>
+  <li>Auto-update of subscriptions at a configurable interval</li>
+</ul>
+
+<h3>Routes</h3>
+<p>The <b>Routes</b> drawer entry — custom routing rules for sing-box:</p>
+<ul>
+  <li>Domains / IP prefixes / networks → a specific outbound</li>
+  <li>Yggdrasil (<code>200::/7</code>) and CJDNS/RIV (<code>fc00::/7</code>) → Proxy routes are enabled by default</li>
+</ul>
+
+<h3>Log</h3>
+<p>The <b>Log</b> entry shows the current <code>simbabox.log</code> inside the app. Support typically searches by the package name of a connection (e.g. <code>grep youtube</code>).</p>
+
+<hr class="divider">
+
+<!-- 12 -->
+<h2 id="troubleshooting">13. Troubleshooting</h2>
+
+<h3>VPN won't start</h3>
+<ul>
+  <li>Check that Android granted VPN permission to SimbaBox</li>
+  <li>Make sure no other VPN service is running</li>
+  <li>Make sure an active profile is selected</li>
+  <li>Reboot the phone</li>
+</ul>
+
+<h3>A specific app doesn't work</h3>
+<p>Start the VPN, open the failing app, then in SimbaBox:</p>
+<ol>
+  <li>Open <b>Log</b> from the drawer</li>
+  <li>Find lines containing the package name (e.g. <code>com.google.android.youtube</code>)</li>
+  <li>See where its connections go and which routing rule fires</li>
+</ol>
+<p>If you can't figure it out — send a support request (section 10). The log context comes along with the ticket.</p>
+
+<h3>Yggdrasil connection drops</h3>
+<p>Intermittent drops are a spanning-tree routing problem. SimbaBox auto-recovers (see "Auto-recovery" in section 6). To improve stability:</p>
+<ul>
+  <li>Trim the peer list to 3–5</li>
+  <li>Remove duplicates (TLS + WS to the same server)</li>
+  <li>Use peers with the lowest ping</li>
+  <li>Add backup peers with <code>?failback=1</code> — they connect only when the primaries are down</li>
+</ul>
+
+<h3>DNS doesn't work</h3>
+<ul>
+  <li>Check Remote DNS and Direct DNS — both must be reachable over the chosen transport</li>
+  <li>ALFIS domains (<code>.ygg</code>/<code>.srv</code>/<code>.anon</code>) need DNS servers in <code>308::/8</code> in Remote DNS</li>
+  <li>FakeDNS must be off (Settings → DNS)</li>
+</ul>
+
+<h3>Red / yellow indicator</h3>
+<ul>
+  <li>🟥 nothing reachable → check that the VPN is running and Yggdrasil peers are UP (Tools → Active Peers)</li>
+  <li>🟨 RU only / 🟦 Global only → one of the proxy nodes isn't answering, refresh the subscription</li>
+</ul>
+
+<hr class="divider">
+
+<!-- Plan B -->
+<h2 id="planb">14. 🅱️ Plan B</h2>
+<p>When <b>every</b> normal way to connect fails — both your main and backup nodes are unreachable — SimbaBox automatically switches on <b>Plan B</b>: a set of additional connection methods designed to get through the harshest blocking.</p>
+<div class="card">
+  <ul>
+    <li>It activates <b>on its own</b>, with no action from you — only when a link can't be established any other way.</li>
+    <li>While Plan B is active, a <b>🅱️</b> badge is shown to the left of the square connection indicator.</li>
+    <li>As soon as the normal nodes are reachable again, Plan B <b>turns off automatically</b> — it is only a last resort.</li>
+  </ul>
+</div>
+<p>We deliberately don't disclose the specific methods. Blocking keeps evolving — so we keep searching for and adding new ways around it, and the Plan B toolkit changes over time.</p>
+<div class="tip">If you see 🅱️, normal connectivity is down right now and the app is keeping you online over a fallback channel. This is normal; you don't need to do anything.</div>
+
+</body>
+</html>

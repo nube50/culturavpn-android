@@ -1,0 +1,163 @@
+<PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <EditTextPreference
+        app:icon="@drawable/ic_social_emoji_symbols"
+        app:key="name"
+        app:title="@string/profile_name"
+        app:useSimpleSummaryProvider="true" />
+
+    <PreferenceCategory app:title="Yggdrasil">
+        <EditTextPreference
+            app:dialogLayout="@layout/layout_password_dialog"
+            app:icon="@drawable/ic_baseline_vpn_key_24"
+            app:key="privateKey"
+            app:title="@string/yggdrasil_private_key" />
+        <Preference
+            app:icon="@drawable/ic_baseline_fingerprint_24"
+            app:key="generateKey"
+            app:title="@string/yggdrasil_generate_key" />
+        <Preference
+            app:icon="@drawable/ic_hardware_router"
+            app:key="peers"
+            app:title="@string/yggdrasil_peers" />
+        <EditTextPreference
+            app:icon="@drawable/ic_action_dns"
+            app:key="dns"
+            app:title="@string/yggdrasil_dns"
+            app:useSimpleSummaryProvider="true" />
+        <SwitchPreference
+            app:icon="@drawable/ic_hardware_router"
+            app:key="enableMulticast"
+            app:defaultValue="false"
+            app:title="@string/yggdrasil_multicast"
+            app:summary="@string/yggdrasil_multicast_sum" />
+        <SwitchPreference
+            app:icon="@drawable/ic_baseline_signal_cellular_alt_24"
+            app:key="cellularBackup"
+            app:defaultValue="false"
+            app:title="@string/yggdrasil_cellular_backup"
+            app:summary="@string/yggdrasil_cellular_backup_sum" />
+        <SwitchPreference
+            app:icon="@drawable/ic_baseline_speed_24"
+            app:key="mssClamp"
+            app:defaultValue="true"
+            app:title="@string/yggdrasil_mss_clamp"
+            app:summary="@string/yggdrasil_mss_clamp_sum" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        app:key="vkturnCategory"
+        app:title="@string/vkturn_category">
+        <SwitchPreference
+            app:icon="@drawable/ic_baseline_vpn_key_24"
+            app:key="vkturnEnabled"
+            app:defaultValue="false"
+            app:title="@string/vkturn_enabled"
+            app:summary="@string/vkturn_enabled_sum" />
+        <EditTextPreference
+            app:icon="@drawable/ic_hardware_router"
+            app:key="vkturnPeer"
+            app:dependency="vkturnEnabled"
+            app:title="@string/vkturn_peer"
+            app:summary="@string/vkturn_peer_sum"
+            app:useSimpleSummaryProvider="true" />
+        <EditTextPreference
+            app:icon="@drawable/ic_baseline_update_24"
+            app:key="vkturnHashes"
+            app:dependency="vkturnEnabled"
+            app:title="@string/vkturn_hashes"
+            app:summary="@string/vkturn_hashes_sum"
+            app:useSimpleSummaryProvider="true" />
+        <EditTextPreference
+            app:dialogLayout="@layout/layout_password_dialog"
+            app:icon="@drawable/ic_baseline_vpn_key_24"
+            app:key="vkturnPassword"
+            app:dependency="vkturnEnabled"
+            app:title="@string/vkturn_password" />
+        <EditTextPreference
+            app:icon="@drawable/ic_maps_directions_boat"
+            app:key="vkturnWorkers"
+            app:dependency="vkturnEnabled"
+            app:title="@string/vkturn_workers"
+            app:summary="@string/vkturn_workers_sum"
+            app:useSimpleSummaryProvider="true" />
+        <EditTextPreference
+            app:icon="@drawable/ic_baseline_update_24"
+            app:key="vkturnHashGroup"
+            app:dependency="vkturnEnabled"
+            app:title="@string/vkturn_hash_group"
+            app:summary="@string/vkturn_hash_group_sum"
+            app:useSimpleSummaryProvider="true" />
+        <EditTextPreference
+            app:icon="@drawable/ic_baseline_vpn_key_24"
+            app:key="vkturnHashToken"
+            app:dependency="vkturnEnabled"
+            app:title="@string/vkturn_hash_token"
+            app:summary="@string/vkturn_hash_token_sum" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        app:key="olcrtcCategory"
+        app:title="@string/olcrtc_category">
+        <SwitchPreference
+            app:icon="@drawable/ic_baseline_vpn_key_24"
+            app:key="olcrtcEnabled"
+            app:defaultValue="false"
+            app:title="@string/olcrtc_enabled"
+            app:summary="@string/olcrtc_enabled_sum" />
+        <EditTextPreference
+            app:icon="@drawable/ic_hardware_router"
+            app:key="olcrtcRooms"
+            app:dependency="olcrtcEnabled"
+            app:title="@string/olcrtc_rooms"
+            app:summary="@string/olcrtc_rooms_sum"
+            app:useSimpleSummaryProvider="true" />
+        <EditTextPreference
+            app:dialogLayout="@layout/layout_password_dialog"
+            app:icon="@drawable/ic_baseline_vpn_key_24"
+            app:key="olcrtcFeedKey"
+            app:dependency="olcrtcEnabled"
+            app:title="@string/olcrtc_feed_key"
+            app:summary="@string/olcrtc_feed_key_sum" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="@string/yggdrasil_subscription">
+        <EditTextPreference
+            app:icon="@drawable/ic_baseline_update_24"
+            app:key="subscriptionUrl"
+            app:title="@string/yggdrasil_subscription_url"
+            app:summary="@string/yggdrasil_subscription_url_summary"
+            app:useSimpleSummaryProvider="true" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="@string/yggdrasil_port_forward_title">
+        <EditTextPreference
+            app:icon="@drawable/ic_maps_directions_boat"
+            app:key="forwardedPorts"
+            app:title="@string/yggdrasil_port_forward_ports"
+            app:summary="@string/yggdrasil_port_forward_ports_summary"
+            app:useSimpleSummaryProvider="true" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="@string/yggdrasil_remote_proxy">
+        <EditTextPreference
+            app:icon="@drawable/ic_hardware_router"
+            app:key="mainNodes"
+            app:title="@string/yggdrasil_proxy_address"
+            app:useSimpleSummaryProvider="true" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="@string/yggdrasil_runet_proxy">
+        <EditTextPreference
+            app:icon="@drawable/ic_hardware_router"
+            app:key="ruNodes"
+            app:title="@string/yggdrasil_runet_proxy_address"
+            app:useSimpleSummaryProvider="true" />
+        <EditTextPreference
+            app:icon="@drawable/ic_action_dns"
+            app:key="runetRules"
+            app:title="@string/yggdrasil_runet_rules"
+            app:useSimpleSummaryProvider="true" />
+    </PreferenceCategory>
+
+</PreferenceScreen>
